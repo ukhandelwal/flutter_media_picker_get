@@ -1,24 +1,39 @@
 import 'dart:typed_data';
 import 'package:flutter_media_picker_getx/src/model/media_item.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/mockito.dart';
+
 import 'package:photo_manager/photo_manager.dart';
 
-// Mock class for AssetEntity
-class MockAssetEntity extends Mock implements AssetEntity {}
+class FakeAsset extends Fake implements AssetEntity {
+  final bytes = Uint8List(10);
+  final requests = <ThumbnailSize>[];
+
+  @override
+  Future<Uint8List?> thumbnailDataWithSize(
+    ThumbnailSize size, {
+    ThumbnailFormat format = ThumbnailFormat.jpeg,
+    int quality = 100,
+    dynamic progressHandler,
+    dynamic cancelToken,
+    int frame = 0,
+  }) async {
+    requests.add(size);
+    return bytes;
+  }
+}
 
 void main() {
   group('MediaItem', () {
-    late MockAssetEntity mockAssetEntity;
+    late FakeAsset asset;
     late MediaItem mediaItem;
 
     setUp(() {
-      mockAssetEntity = MockAssetEntity();
+      asset = FakeAsset();
       mediaItem = MediaItem(
         id: 'test_id',
         type: MediaType.image,
         isSelected: false,
-        assetEntity: mockAssetEntity,
+        assetEntity: asset,
       );
     });
 
@@ -30,18 +45,9 @@ void main() {
     });
 
     test('loadThumbnail should fetch thumbnail data if not loaded', () async {
-      // Mock the thumbnail data
-      Uint8List mockThumbnailData = Uint8List(10);
-      when(mockAssetEntity.thumbnailDataWithSize(const ThumbnailSize(200, 200)))
-          .thenAnswer((_) async => mockThumbnailData);
-
-      // Call loadThumbnail and verify
       await mediaItem.loadThumbnail(size: 200);
-      expect(mediaItem.thumbnail, mockThumbnailData);
-
-      // Ensure method is called once
-      verify(mockAssetEntity.thumbnailDataWithSize(ThumbnailSize(200, 200)))
-          .called(1);
+      expect(mediaItem.thumbnail, same(asset.bytes));
+      expect(asset.requests, [const ThumbnailSize(200, 200)]);
     });
 
     test('loadThumbnail should not fetch thumbnail data if already loaded',
@@ -51,8 +57,7 @@ void main() {
 
       // Call loadThumbnail and verify it does not fetch new data
       await mediaItem.loadThumbnail(size: 200);
-      verifyNever(
-          mockAssetEntity.thumbnailDataWithSize(const ThumbnailSize(200, 200)));
+      expect(asset.requests, isEmpty);
     });
 
     test('MediaItem equality based on id and type', () {
@@ -60,21 +65,21 @@ void main() {
         id: 'test_id_1',
         type: MediaType.image,
         isSelected: false,
-        assetEntity: mockAssetEntity,
+        assetEntity: asset,
       );
 
       final mediaItem2 = MediaItem(
         id: 'test_id_1',
         type: MediaType.image,
         isSelected: true, // Different selection status should not matter
-        assetEntity: mockAssetEntity,
+        assetEntity: asset,
       );
 
       final mediaItem3 = MediaItem(
         id: 'test_id_2',
         type: MediaType.video,
         isSelected: false,
-        assetEntity: mockAssetEntity,
+        assetEntity: asset,
       );
 
       // Equality check
@@ -87,14 +92,14 @@ void main() {
         id: 'test_id',
         type: MediaType.image,
         isSelected: false,
-        assetEntity: mockAssetEntity,
+        assetEntity: asset,
       );
 
       final mediaItem2 = MediaItem(
         id: 'test_id',
         type: MediaType.image,
         isSelected: true,
-        assetEntity: mockAssetEntity,
+        assetEntity: asset,
       );
 
       expect(mediaItem1.hashCode, mediaItem2.hashCode);

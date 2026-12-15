@@ -1,5 +1,3 @@
-import 'dart:convert';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_media_picker_getx/flutter_media_picker_getx.dart';
 import 'package:get/get.dart';
@@ -15,7 +13,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
+      title: 'Media picker',
+      darkTheme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+              seedColor: Colors.deepPurple, brightness: Brightness.dark)),
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
@@ -54,12 +55,18 @@ class _MyHomePageState extends State<MyHomePage> {
                     context,
                     MaterialPageRoute(
                         builder: (context) => MediaPicker(
+                              columns: MediaQuery.sizeOf(context).width > 600
+                                  ? 5
+                                  : 3,
                               mediaCount: 10,
                               selection: SelectionEnum.MultiMedia,
                               multiSelection: true,
                               cameraEnable: true,
                               title: "Media Picker",
-                              onPressedConfirm: myCallback,
+                              onPressedConfirm: ({required value}) {
+                                Navigator.pop(context);
+                                myCallback(value: value);
+                              },
                             )),
                   );
                 },
@@ -70,30 +77,13 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 
-  Future<void> myCallback({required dynamic value}) async {
-    try {
-      print("myCallbackFile $value");
-      if (value is List<MediaItem>) {
-        for (var media in value) {
-          final file = await media.assetEntity.file;
-          if (file != null) {
-            if (kDebugMode) {
-              print("file (${media.type}): $file");
-            }
-          }
-        }
-      } else {
-        if (value is MediaItem) {
-          final file = await value.assetEntity.file;
-          if (kDebugMode) {
-            print("file $file");
-          }
-        }
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        print("myCallbackFileError: $e");
-      }
-    }
+  void myCallback({required dynamic value}) {
+    final items = value is List<MediaItem> ? value : [value as MediaItem];
+    final images = items.where((item) => item.type == MediaType.image).length;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+          content: Text(
+              'Selected ${items.length} · Photos $images · Videos ${items.length - images}')));
   }
 }

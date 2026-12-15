@@ -6,8 +6,22 @@ allprojects {
 }
 
 rootProject.buildDir = "../build"
-subprojects {
+subprojects { project ->
     project.buildDir = "${rootProject.buildDir}/${project.name}"
+
+    if (project.name == 'gallery_saver_plus') {
+        // The plugin currently pins API 31, below the AndroidX AAR requirements.
+        project.pluginManager.withPlugin('com.android.library') {
+            def androidComponents = project.extensions.getByName('androidComponents')
+            androidComponents.finalizeDsl { library ->
+                def appCompileSdk = rootProject.project(':app').extensions.getByName('android').compileSdk
+                if (appCompileSdk != null && (library.compileSdk == null || library.compileSdk < appCompileSdk)) {
+                    library.compileSdk = appCompileSdk
+                }
+            }
+        }
+    }
+
     project.configurations.all {
         resolutionStrategy.eachDependency { details ->
             if (details.requested.group == 'androidx.concurrent' && details.requested.name == 'concurrent-futures') {
@@ -18,9 +32,9 @@ subprojects {
             }
         }
     }
-    afterEvaluate { project ->
-        if (project.plugins.hasPlugin('com.android.library') || project.plugins.hasPlugin('com.android.application')) {
-            project.dependencies {
+    project.afterEvaluate { evaluatedProject ->
+        if (evaluatedProject.plugins.hasPlugin('com.android.library') || evaluatedProject.plugins.hasPlugin('com.android.application')) {
+            evaluatedProject.dependencies {
                 implementation "androidx.concurrent:concurrent-futures:1.2.0"
                 implementation "androidx.annotation:annotation:1.8.0"
             }

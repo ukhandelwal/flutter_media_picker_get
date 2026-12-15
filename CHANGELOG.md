@@ -1,3 +1,13 @@
+## 1.1.0
+
+* Browse albums with an adaptive themed grid, configurable `columns` and `theme`, labeled controls and image or video previews.
+* Preserve ordered selections across pages, filters and albums with numbered badges and a selection strip.
+* Isolate picker state, deduplicate pages and bound concurrent grid thumbnail reads.
+* Request library access for the active filter and show limited or denied access.
+* Ask for camera permission on tap and handle missing cameras and interrupted initialization.
+* Enforce `mediaCount` in multi-select mode, including after filter changes.
+* Show placeholders for unavailable thumbnails, retry failed loads and ignore stale pages.
+
 ## 1.0.0
 
 * **New Features**:

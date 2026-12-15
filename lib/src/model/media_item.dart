@@ -9,16 +9,16 @@ enum MediaType { image, video }
 class MediaItem {
   /// Unique identifier for the media item.
   final String id;
-  
+
   /// The type of media (image or video).
   final MediaType type;
-  
+
   /// Whether the item is currently selected.
   bool isSelected;
-  
+
   /// The bytes of the thumbnail image for this media item.
   Uint8List? thumbnail;
-  
+
   /// The underlying [AssetEntity] from the photo_manager package.
   final AssetEntity assetEntity;
 
@@ -33,10 +33,8 @@ class MediaItem {
 
   // Fetches the thumbnail if it hasn't been loaded
   Future<void> loadThumbnail({int size = 200}) async {
-    if (thumbnail == null) {
-      thumbnail =
-          await assetEntity.thumbnailDataWithSize(ThumbnailSize(size, size));
-    }
+    thumbnail ??=
+        await assetEntity.thumbnailDataWithSize(ThumbnailSize(size, size));
   }
 
   @override
