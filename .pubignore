@@ -39,3 +39,5 @@ example/ios/Pods/
 /example/macos/
 /example/web/
 /example/windows/
+
+/docs/
