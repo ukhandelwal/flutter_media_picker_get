@@ -33,3 +33,9 @@ RELEASE_PLAN.md
 example/ios/Pods/
 
 .kotlin/
+
+# The example supports Android and iOS only.
+/example/linux/
+/example/macos/
+/example/web/
+/example/windows/

@@ -68,6 +68,9 @@ void main() {
       expect((result as MediaItem).id, '2');
       await tap(find.byTooltip('Select multiple'));
       await tap(tile(2));
+      await tap(find.byTooltip('Preview selection 1'));
+      expect(find.text('1/2'), findsOneWidget);
+      await tap(find.byTooltip('Close preview'));
       await tap(find.text('Recents'));
       await tap(find.widgetWithText(PopupMenuItem<AssetPathEntity>, 'Trips'));
       if (tile(0).evaluate().isEmpty) {

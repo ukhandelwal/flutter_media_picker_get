@@ -462,50 +462,53 @@ class _MediaPickerState extends State<MediaPicker> {
         top: false,
         minimum: const EdgeInsets.fromLTRB(16, 2, 16, 10),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Row(children: [
-            Expanded(
-              child: Semantics(
-                excludeSemantics: true,
-                label: controller.multi
-                    ? '${selected.length} of ${controller.mediaCount} selected'
-                    : '1 selected',
-                child: Wrap(
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 4,
-                  children: [
-                    Text(count,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          color: colors.onSurface,
-                          fontWeight: FontWeight.w700,
-                        )),
-                    Text('selected',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: colors.onSurfaceVariant,
-                        )),
-                  ],
+          OverflowBar(
+              alignment: MainAxisAlignment.spaceBetween,
+              overflowAlignment: OverflowBarAlignment.end,
+              children: [
+                Semantics(
+                  excludeSemantics: true,
+                  label: controller.multi
+                      ? '${selected.length} of ${controller.mediaCount} selected'
+                      : '1 selected',
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 4,
+                    children: [
+                      Text(count,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color: colors.onSurface,
+                            fontWeight: FontWeight.w700,
+                          )),
+                      Text('selected',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          )),
+                    ],
+                  ),
                 ),
-              ),
-            ),
-            if (canConfirm)
-              Tooltip(
-                message: 'Clear selection',
-                excludeFromSemantics: true,
-                child: TextButton(
-                  onPressed: controller.clear,
-                  style: actionStyle,
-                  child: Text(controller.multi ? 'Clear all' : 'Clear'),
-                ),
-              ),
-            if (canConfirm) const SizedBox(width: 8),
-            TextButton(
-              onPressed: canConfirm
-                  ? () => widget.onPressedConfirm(
-                      value: controller.multi ? selected.toList() : current)
-                  : null,
-              style: actionStyle,
-              child: const Text('Done', textAlign: TextAlign.center),
-            ),
-          ]),
+                Wrap(alignment: WrapAlignment.end, spacing: 8, children: [
+                  if (canConfirm)
+                    Tooltip(
+                      message: 'Clear selection',
+                      excludeFromSemantics: true,
+                      child: TextButton(
+                        onPressed: controller.clear,
+                        style: actionStyle,
+                        child: Text(controller.multi ? 'Clear all' : 'Clear'),
+                      ),
+                    ),
+                  TextButton(
+                    onPressed: canConfirm
+                        ? () => widget.onPressedConfirm(
+                            value:
+                                controller.multi ? selected.toList() : current)
+                        : null,
+                    style: actionStyle,
+                    child: const Text('Done', textAlign: TextAlign.center),
+                  ),
+                ]),
+              ]),
           if (canConfirm)
             Padding(
               padding: const EdgeInsets.only(bottom: 3),
@@ -571,6 +574,10 @@ class _MediaPickerState extends State<MediaPicker> {
           end: 0,
           child: IconButton(
             tooltip: 'Remove selected item $order',
+            style: IconButton.styleFrom(
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                minimumSize: const Size.square(40),
+                maximumSize: const Size.square(40)),
             onPressed: () => controller.removeSelection(item),
             constraints: const BoxConstraints.tightFor(width: 40, height: 40),
             alignment: AlignmentDirectional.topEnd,

@@ -31,7 +31,7 @@ class MediaItem {
     required this.assetEntity,
   });
 
-  // Fetches the thumbnail if it hasn't been loaded
+  /// Fetches the thumbnail if it hasn't been loaded
   Future<void> loadThumbnail({int size = 200}) async {
     thumbnail ??=
         await assetEntity.thumbnailDataWithSize(ThumbnailSize(size, size));

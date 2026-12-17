@@ -1,5 +1,7 @@
 ## 1.1.0
 
+* Keep selection actions usable with large text and separate thumbnail preview and removal taps.
+* Support newer camera, permission_handler and sensors_plus versions while retaining the previous dependency ranges.
 * Browse albums with an adaptive themed grid, configurable `columns` and `theme`, labeled controls and image or video previews.
 * Preserve ordered selections across pages, filters and albums with numbered badges and a selection strip.
 * Isolate picker state, deduplicate pages and bound concurrent grid thumbnail reads.

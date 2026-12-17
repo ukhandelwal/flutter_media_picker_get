@@ -1,5 +1,5 @@
 name: flutter_media_picker_getx
-description: "A Flutter package that provides a customizable and easy-to-use media picker, allowing users to select multiple images or videos with support for camera integration."
+description: A Flutter photo and video picker for Android and iOS with album filters, ordered multi-selection, previews, camera capture and Material themes.
 version: 1.1.0
 repository: https://github.com/ukhandelwal/flutter_media_picker_get
 
@@ -12,11 +12,10 @@ dependencies:
     sdk: flutter
   photo_manager: ^3.8.3
   video_player: ^2.11.0
-  permission_handler: ^12.0.1
-  photo_view: ^0.15.0
+  permission_handler: '>=12.0.1 <14.0.0'
   get: ^4.7.3
-  camera: ^0.11.0
-  sensors_plus: ^6.1.1
+  camera: '>=0.11.0 <0.13.0'
+  sensors_plus: '>=6.1.1 <8.0.0'
   gallery_saver_plus: ^3.2.2
 
 dev_dependencies:
