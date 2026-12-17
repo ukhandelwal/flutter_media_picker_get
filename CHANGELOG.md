@@ -1,3 +1,9 @@
+## 1.1.1
+
+* Replace the separate callback snippets with a complete Flutter widget that closes the picker and handles single and multiple selections.
+* Clarify Android and iOS setup, parameter defaults, preview controls and how to handle unavailable files.
+* No changes to the public API or runtime behavior.
+
 ## 1.1.0
 
 * Keep selection actions usable with large text and separate thumbnail preview and removal taps.

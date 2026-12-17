@@ -1,6 +1,6 @@
 name: flutter_media_picker_getx
 description: A Flutter photo and video picker for Android and iOS with album filters, ordered multi-selection, previews, camera capture and Material themes.
-version: 1.1.0
+version: 1.1.1
 repository: https://github.com/ukhandelwal/flutter_media_picker_get
 
 environment:
